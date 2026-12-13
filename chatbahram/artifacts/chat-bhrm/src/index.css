@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root, .dark {
+  color-scheme: light;
+  --app-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-serif: var(--app-font-sans);
+  --app-font-mono: var(--app-font-sans);
+  --radius: 0.9rem;
+  --background: 24 8% 9%;
+  --foreground: 32 18% 92%;
+  --border: 24 7% 23%;
+  --card: 24 8% 12%;
+  --card-foreground: 32 18% 92%;
+  --card-border: 24 7% 23%;
+  --popover: 24 8% 13%;
+  --popover-foreground: 32 18% 92%;
+  --popover-border: 24 7% 26%;
+  --primary: 22 82% 43%;
+  --primary-foreground: 30 30% 97%;
+  --secondary: 24 7% 17%;
+  --secondary-foreground: 32 18% 90%;
+  --muted: 24 7% 17%;
+  --muted-foreground: 28 8% 62%;
+  --accent: 31 73% 54%;
+  --accent-foreground: 24 8% 9%;
+  --destructive: 3 62% 53%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 24 7% 26%;
+  --ring: 22 82% 43%;
+  --ink: 24 8% 9%;
+  --jade: 185 28% 45%;
+  --clay: 22 82% 43%;
+  --paper: 24 8% 9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  button, input, textarea { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: hsl(var(--clay) / .25); }
+}
+
+@layer utilities {
+  .font-light {
+    font-weight: 400;
+  }
+
+  .account-name {
+    font-family: inherit;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: normal;
+    letter-spacing: normal;
+  }
+}
+
+/* A private salon, not a stock chat dashboard. */
+#root { min-height: 100dvh; }
+.border-white\/10, .border-white\/15, .border-white\/20 { border-color: hsl(var(--border) / .85) !important; }
+.bg-red-500 { background-color: hsl(var(--clay)) !important; }
+.shadow-2xl { box-shadow: 0 24px 70px hsl(0 0% 0% / .32) !important; }
+.rounded-md { border-radius: .7rem; }
+.account-name { letter-spacing: 0; }
+
+.salon-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+}
+.room-message { background: hsl(24 7% 14% / .94); border-color: hsl(var(--border) / .8) !important; }
+.room-message:hover { background: hsl(24 7% 17% / .98); }
+.profile-cover-frame { width: 100%; height: 100%; aspect-ratio: auto; background: #fff; }
+.room-lobby .bg-\[\#111\] { background-color: hsl(var(--card)) !important; }
+.profile-cover-zoom { accent-color: hsl(var(--primary)); }
+div[data-state="open"][class*="bg-black/80"] { background-color: hsl(0 0% 0% / .68) !important; }
+input::placeholder { color: hsl(var(--muted-foreground) / .72); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: hsl(24 6% 33%); border: 2px solid hsl(var(--background)); border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.profile-dialog [data-radix-dialog-close] { color: hsl(24 8% 9%); background: hsl(0 0% 100% / .9); }
+.profile-identity {
+  background: linear-gradient(0deg, hsl(0 0% 0% / .82), hsl(0 0% 0% / .42) 68%, transparent);
+  text-shadow: 0 1px 8px hsl(0 0% 0% / .45);
+}
+.profile-empty-body { background: #fff; color: hsl(24 8% 9%); min-height: 132px; }
+.profile-empty-body input { color: hsl(24 8% 9%); }
+
+@media (max-width: 640px) {
+  .room-message { gap: .65rem; padding-inline: .75rem; }
+  [data-radix-popper-content-wrapper] { max-width: calc(100vw - 1rem); }
+}

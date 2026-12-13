@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#252525"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="500" fill="url(#g1)"/>
+  <circle cx="300" cy="235" r="154" fill="#171717" stroke="#3b3b3b" stroke-width="3"/>
+  <path d="M151 380c42-58 98-87 149-87s107 29 149 87" fill="none" stroke="#6b3515" stroke-width="15"/>
+  <path d="M185 214h230M210 168h180M238 122h124" stroke="#5b2d16" stroke-width="14" stroke-linecap="round"/>
+  <path d="M178 350h244" stroke="#d27429" stroke-width="6" stroke-linecap="round"/>
+  <text x="300" y="445" fill="#d27429" font-family="Arial,sans-serif" font-size="34" text-anchor="middle">عراقيين 1</text>
+</svg>

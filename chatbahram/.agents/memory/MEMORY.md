@@ -1,0 +1,4 @@
+- [Database schema safety](database-schema-safety.md) — remove legacy points data only after explicit confirmation.
+- [Room permissions](room-permissions.md) — admin status is scoped to a room; the global user role must not grant room access.
+- [Account field character rules](account-field-character-rules.md) — names and account codes share a strict 20-character, Unicode-aware allowlist.
+- [Account identity rules](account-identity-rules.md) — duplicate display names are separate accounts, and permissions must use stable IDs.

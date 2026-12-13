@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: chatbahram
+    runtime: docker
+    plan: free
+    dockerContext: ./chatbahram
+    dockerfilePath: ./chatbahram/Dockerfile
+    healthCheckPath: /api/healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chatbahram-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_USERNAME
+        value: عليــش
+      - key: OWNER_PASSWORD
+        value: "886"
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: chatbahram-db
+    plan: free

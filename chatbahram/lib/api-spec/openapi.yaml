@@ -1,0 +1,238 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: API specification for شات بهرم
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: auth
+  - name: messages
+  - name: storage
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthInput"
+      responses:
+        "200":
+          description: Registration result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthInput"
+      responses:
+        "200":
+          description: Login result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+
+  /auth/profile:
+    patch:
+      operationId: updateProfile
+      tags: [auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileInput"
+      responses:
+        "200":
+          description: Profile update result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+
+  /storage/uploads/request-url:
+    post:
+      operationId: requestUploadUrl
+      tags: [storage]
+      summary: Request a signed URL for a profile-cover upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Signed upload URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Invalid image metadata
+        "401":
+          description: Invalid account session
+        "500":
+          description: Upload URL could not be generated
+
+  /storage/objects/{objectPath}:
+    get:
+      operationId: getCoverObject
+      tags: [storage]
+      summary: Serve a user profile-cover image
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Image content
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Image not found
+
+  /messages:
+    get:
+      operationId: getMessages
+      tags: [messages]
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Message"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    AuthInput:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+
+    UpdateProfileInput:
+      type: object
+      required: [userId, avatar, authToken]
+      properties:
+        userId:
+          type: integer
+          minimum: 1
+        authToken:
+          type: string
+        avatar:
+          type: string
+
+    UploadUrlRequest:
+      type: object
+      required: [authToken, name, size, contentType]
+      properties:
+        authToken:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+        size:
+          type: integer
+          minimum: 1
+        contentType:
+          type: string
+          enum: [image/jpeg, image/png, image/webp]
+
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+
+    AuthResult:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+        username:
+          type: ["string", "null"]
+        role:
+          type: ["string", "null"]
+        avatar:
+          type: ["string", "null"]
+        userId:
+          type: ["integer", "null"]
+        authToken:
+          type: ["string", "null"]
+        reason:
+          type: ["string", "null"]
+        banned:
+          type: ["boolean", "null"]
+
+    Message:
+      type: object
+      required: [id, user, text, userRole, createdAt]
+      properties:
+        id:
+          type: integer
+        user:
+          type: string
+        text:
+          type: string
+        userRole:
+          type: string
+        userAvatar:
+          type: ["string", "null"]
+        createdAt:
+          type: string
