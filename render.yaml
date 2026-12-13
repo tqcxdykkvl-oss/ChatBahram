@@ -1,10 +1,12 @@
 services:
   - type: web
     name: chatbahram
-    runtime: docker
+    runtime: node
     plan: free
-    dockerContext: ./chatbahram
-    dockerfilePath: ./chatbahram/Dockerfile
+    region: oregon
+    rootDir: chatbahram
+    buildCommand: (corepack enable || npm i -g pnpm@12.29.0) && corepack pnpm install --frozen-lockfile --prod=false && PORT=8080 BASE_PATH=/ corepack pnpm --filter @workspace/chat-bhrm run build && corepack pnpm --filter @workspace/api-server run build
+    startCommand: corepack pnpm --filter @workspace/db run push-force && node artifacts/api-server/dist/index.mjs
     healthCheckPath: /api/healthz
     envVars:
       - key: DATABASE_URL
@@ -13,8 +15,10 @@ services:
           property: connectionString
       - key: SESSION_SECRET
         generateValue: true
+      - key: WEB_DIST
+        value: artifacts/chat-bhrm/dist/public
       - key: OWNER_USERNAME
-        value: عليــش
+        value: "عليــش"
       - key: OWNER_PASSWORD
         value: "886"
       - key: NODE_ENV
@@ -23,3 +27,4 @@ services:
 databases:
   - name: chatbahram-db
     plan: free
+    region: oregon

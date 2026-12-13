@@ -1,23 +1,40 @@
-# How to put chatbahram online with one short link (Render)
+# Put chatbahram online with one short link (Render)
 
-The app runs as one service: the web interface and the API on the same port.
-Images are saved in the database, so nothing is lost on redeploy.
+The app runs as one service: the web interface and the API share one port.
+Images are saved in the database, so a redeploy keeps them.
+The owner account is made on a new database: عليــش / 886.
 
-## Steps
+## Your clicks (about 3)
 
-1. Open https://dashboard.render.com and sign in.
-2. Click **New** then **Blueprint**.
-3. Choose the GitHub repository `tqcxdykkvl-oss/ChatBahram` and the branch `main`.
-4. Render reads `render.yaml` and creates:
-   - a web service named `chatbahram` → link `https://chatbahram.onrender.com`
-   - a PostgreSQL database named `chatbahram-db`
-5. Click **Apply**. Wait for the first build (about 5 to 10 minutes).
-6. Open `https://chatbahram.onrender.com` and sign in with:
-   - name: عليــش
-   - password: 886
+1. Open https://render.com/deploy?repo=https://github.com/tqcxdykkvl-oss/ChatBahram
+   or the Render dashboard, then **New** → **Blueprint**.
+2. Allow Render to read the GitHub repository `tqcxdykkvl-oss/ChatBahram`, branch `main`.
+3. Click **Apply**.
 
-## Notes
+Render reads `render.yaml` in the repository root and creates:
+- the web service `chatbahram` → `https://chatbahram.onrender.com`
+- the database `chatbahram-db`, and gives its address to the service as `DATABASE_URL`
 
-- The free plan sleeps after 15 minutes without visitors. The first visit then takes about 1 minute.
-- The free PostgreSQL database is deleted after 30 days. Upgrade the database before that date to keep the accounts.
-- To move the local data, open the app, register the accounts again, or ask me to export the local database and import it.
+The first build takes about 5 to 10 minutes. The service then starts, makes the
+tables, creates the owner account, and answers on the link.
+
+## What the service does
+
+- Build: install with pnpm, build the interface with `PORT=8080 BASE_PATH=/`, build the API.
+- Start: `pnpm --filter @workspace/db run push-force` (makes tables if missing),
+  then `node artifacts/api-server/dist/index.mjs`.
+
+Check that the start command works on an empty database: the health route answers 200,
+the page opens, and login with عليــش / 886 answers `"role":"owner"`.
+
+## Limits of the free plan
+
+- The app sleeps after 15 minutes with no visitors. The first visit then waits about one minute.
+- The free database is deleted 30 days after it is made, with the accounts and images.
+  Upgrade the database from free before that date to keep the data.
+- If the name `chatbahram` is already used by another Render user, Render adds letters
+  to the link. Change the `name` field in `render.yaml` and apply again.
+
+## Docker (other hosts)
+
+`chatbahram/Dockerfile` gives the same app in one container on port 10000.
