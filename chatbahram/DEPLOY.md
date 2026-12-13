@@ -7,7 +7,7 @@ Images are saved in the database, so nothing is lost on redeploy.
 
 1. Open https://dashboard.render.com and sign in.
 2. Click **New** then **Blueprint**.
-3. Choose the GitHub repository `tqcxdykkvl-oss/ChatBahram` and the branch `freebuff/18db19fda2fb89b974a3e271`.
+3. Choose the GitHub repository `tqcxdykkvl-oss/ChatBahram` and the branch `main`.
 4. Render reads `render.yaml` and creates:
    - a web service named `chatbahram` → link `https://chatbahram.onrender.com`
    - a PostgreSQL database named `chatbahram-db`
